@@ -8,7 +8,8 @@
 
 #%%########################################## LOADING PYTHON PACKAGES ###############################################
 import os, sys, psutil
-directory = os.environ['directory']
+#directory = os.environ['directory']
+directory = os.getcwd() # to be used in the notebooks, not in the script
 sys.path.append(directory)
 
 import glob
@@ -100,8 +101,8 @@ model.add(Dense(nbpredictors, kernel_initializer='glorot_uniform'))
 model.add(Activation('tanh'))
 model.add(Dense(1, kernel_initializer='glorot_uniform'))
 model.add(Activation('linear'))
-sgd = SGD(lr=0.001, decay=0.0, momentum=0.0, nesterov=False)   # stochastic gradient descent optimizer. Includes support for momentum, learning rate decay, and Nesterov momentum.
-rmsprop = RMSprop(lr=0.01, rho=0.95, epsilon=1e-08, decay=0.0) # freely tuned optimizer.
+sgd = SGD(learning_rate=0.001, weight_decay=0.0, momentum=0.0, nesterov=False)   # stochastic gradient descent optimizer. Includes support for momentum, learning rate decay, and Nesterov momentum.
+rmsprop = RMSprop(learning_rate=0.01, rho=0.95, epsilon=1e-08, decay=0.0) # freely tuned optimizer.
 L = model.compile(loss='mse',optimizer=rmsprop)
 H = model.fit(data_train, fuCO2_list_train, epochs=nbepoch,callbacks=[earlyStopping], verbose=0, batch_size=bsize, validation_data=(data_val,fuCO2_list_val))
 
